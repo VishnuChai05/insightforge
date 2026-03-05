@@ -1,0 +1,79 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# Logs
+*.log
+project_prism.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ChromaDB local storage
+chroma_data/
+*.chroma
+
+# Output files (may contain sensitive analysis)
+output/*.json
+output/*.md
+output/*.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# ═══════════════════════════════════════════════════════════════
+# Next.js / Frontend
+# ═══════════════════════════════════════════════════════════════
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+web/*.tsbuildinfo
+web/next-env.d.ts
+
+# Vercel
+.vercel/
+.vercel

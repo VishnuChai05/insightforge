@@ -1,0 +1,24 @@
+# Project Prism API - Minimal dependencies for Vercel serverless
+
+# FastAPI - use stable versions compatible with Vercel
+fastapi==0.109.2
+uvicorn==0.27.1
+python-multipart==0.0.6
+
+# Core
+pydantic==2.6.1
+pydantic-settings==2.1.0
+python-dotenv==1.0.1
+
+# HTTP client for LLM calls
+httpx==0.26.0
+aiohttp==3.9.3
+
+# LLM
+groq==0.4.2
+
+# Persistent Cache (Upstash Redis)
+upstash-redis==1.0.0
+
+# Error Monitoring (Sentry)
+sentry-sdk[fastapi]==1.40.0

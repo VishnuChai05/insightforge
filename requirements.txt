@@ -1,0 +1,47 @@
+# Core
+python-dotenv>=1.0
+pydantic>=2.0
+pydantic-settings>=2.0
+click>=8.0
+rich>=13.0
+
+# Web API
+fastapi>=0.109.0
+uvicorn>=0.27.0
+python-multipart>=0.0.6
+httpx>=0.26.0
+
+# Scraping
+scrapy>=2.11
+playwright>=1.40
+aiohttp>=3.9
+beautifulsoup4>=4.12
+praw>=7.7
+pytrends>=4.9
+
+# NLP & ML
+sentence-transformers>=3.0
+bertopic>=0.16
+transformers>=4.40
+torch>=2.2
+scikit-learn>=1.4
+umap-learn>=0.5
+
+# LLM & RAG
+groq>=0.4
+chromadb>=0.5
+langchain>=0.3
+langchain-groq>=0.2
+langchain-chroma>=0.2
+
+# Data
+pandas>=2.1
+numpy>=1.26
+
+# Output
+jinja2>=3.1
+markdown>=3.5
+
+# Testing
+pytest>=8.0
+pytest-asyncio>=0.23

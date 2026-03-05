@@ -21,8 +21,9 @@ COPY scrapers/ ./scrapers/
 COPY sourcing/ ./sourcing/
 COPY models.py .
 
-# Expose port
-EXPOSE 8000
+# Railway sets PORT env variable
+ENV PORT=8000
+EXPOSE $PORT
 
-# Start command
-CMD ["uvicorn", "api.index:app", "--host", "0.0.0.0", "--port", "8000"]
+# Start command - use shell form to expand $PORT
+CMD uvicorn api.index:app --host 0.0.0.0 --port $PORT

@@ -20,10 +20,13 @@ COPY radar/ ./radar/
 COPY scrapers/ ./scrapers/
 COPY sourcing/ ./sourcing/
 COPY models.py .
+COPY start.sh .
+
+# Make startup script executable
+RUN chmod +x /app/start.sh
 
 # Railway sets PORT env variable
 ENV PORT=8000
-EXPOSE $PORT
+EXPOSE 8000
 
-# Start command - use shell form to expand $PORT
-CMD uvicorn api.index:app --host 0.0.0.0 --port $PORT
+CMD ["/app/start.sh"]

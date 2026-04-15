@@ -104,10 +104,10 @@ python main.py info
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        Web Dashboard                            │
-│               (Next.js + React + Tailwind CSS)                  │
+│           (Firebase Hosting: Next.js + Tailwind CSS)            │
 ├─────────────────────────────────────────────────────────────────┤
 │                         FastAPI Backend                         │
-│                    (api/index.py on Vercel)                     │
+│                  (api/index.py on Cloud Run)                    │
 ├─────────────────────────────────────────────────────────────────┤
 │  Scrapers  │  NLP/Analysis  │  Generation  │  Economics/GTM    │
 │  - Reddit  │  - Sentiment   │  - RAG       │  - Unit Economics │
@@ -147,24 +147,37 @@ python main.py info
 - **State**: React Context (Theme)
 
 ### Infrastructure
-- **Deployment**: Vercel (Serverless)
+- **Frontend Deployment**: Firebase Hosting (Static Export)
+- **Backend Deployment**: GCP Cloud Run (Dockerized)
 - **Monitoring**: Sentry
-- **CI/CD**: Vercel Git Integration
+- **CI/CD**: Google Cloud Build
 
 ## Deployment
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed Vercel deployment instructions.
+The project is deployed fully severless on Google Cloud Platform and Firebase.
 
-Quick deploy:
+### Live URLs
+- **Frontend / Dashboard**: [https://project-prism-mosaic.web.app](https://project-prism-mosaic.web.app)
+- **Backend API**: `https://project-prism-api-525458853940.us-central1.run.app`
+
+### Deployment Commands
+
+**Deploy Frontend (Firebase):**
 ```bash
-# Install Vercel CLI
-npm install -g vercel
-
-# Deploy
-vercel --prod
+cd insightforge/web
+npm run build
+cd ..
+firebase deploy --only hosting --project project-prism-mosaic
 ```
 
-Set environment variables in Vercel dashboard before deploying.
+**Deploy Backend (Cloud Run):**
+```bash
+# Build image
+gcloud builds submit . --tag="us-central1-docker.pkg.dev/project-prism-mosaic/project-prism/api:latest" --project=project-prism-mosaic --region=us-central1
+
+# Deploy to Cloud Run
+gcloud run deploy project-prism-api --image="us-central1-docker.pkg.dev/project-prism-mosaic/project-prism/api:latest" --region=us-central1 --platform=managed --allow-unauthenticated --project=project-prism-mosaic
+```
 
 ## API Endpoints
 

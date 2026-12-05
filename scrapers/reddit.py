@@ -14,6 +14,7 @@ from urllib.parse import quote_plus
 import aiohttp
 
 from models import DataSource, RedditPost, ReviewData
+from config.settings import settings
 
 logger = logging.getLogger("Project Prism.scrapers.reddit")
 
@@ -539,7 +540,13 @@ class RedditJSONScraper:
             try:
                 await self._rate_limit()
                 
-                async with session.get(url, headers=self._get_headers()) as response:
+                target_url = url
+                if settings.scraping.api_key:
+                    from urllib.parse import quote
+                    encoded_url = quote(url)
+                    target_url = f"http://api.scraperapi.com?api_key={settings.scraping.api_key}&url={encoded_url}"
+                
+                async with session.get(target_url, headers=self._get_headers()) as response:
                     if response.status == 200:
                         return await response.json()
                     elif response.status == 429:

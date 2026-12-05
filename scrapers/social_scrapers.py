@@ -22,9 +22,11 @@ from typing import List, Optional, Dict, Any
 from abc import ABC, abstractmethod
 
 import aiohttp
+import urllib.parse
 from bs4 import BeautifulSoup
 
 from models import DataSource, ReviewData
+from config.settings import settings
 
 logger = logging.getLogger("Project Prism.scrapers.social")
 
@@ -61,10 +63,18 @@ class BaseSocialScraper(ABC):
         return self._session
     
     async def _fetch_html(self, url: str) -> Optional[str]:
-        """Fetch HTML from URL with error handling."""
+        """Fetch HTML from URL with error handling and ScraperAPI support."""
         try:
             session = await self._get_session()
-            async with session.get(url, timeout=aiohttp.ClientTimeout(total=30)) as resp:
+            
+            # Use ScraperAPI if the key is available
+            target_url = url
+            if settings.scraping.api_key:
+                encoded_url = urllib.parse.quote(url)
+                # Render JS by default for these modern SPAs and search engines like Startpage/Quora
+                target_url = f"http://api.scraperapi.com?api_key={settings.scraping.api_key}&url={encoded_url}&render=true"
+                
+            async with session.get(target_url, timeout=aiohttp.ClientTimeout(total=45)) as resp:
                 if resp.status == 200:
                     return await resp.text()
                 logger.warning(f"HTTP {resp.status} for {url}")

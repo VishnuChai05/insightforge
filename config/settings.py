@@ -60,6 +60,11 @@ class ScrapingSettings(BaseSettings):
         default="Project Prism/1.0 (Research Bot)",
         description="HTTP User-Agent string",
     )
+    api_key: str = Field(
+        default="", 
+        validation_alias="SCRAPERAPI_KEY",
+        description="ScraperAPI Key to bypass datacenter blocks"
+    )
 
 
 class RedditSettings(BaseSettings):

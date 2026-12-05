@@ -77,3 +77,6 @@ web/next-env.d.ts
 # Vercel
 .vercel/
 .vercel
+
+# Firebase local cache
+.firebase/
